@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Studio — SIGNAL // HH Goa 2026</title>
+<meta name="description" content="Build your HH Goa 2026 frame, builder ID or squad signal.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2246%22 fill=%22%230A2A1F%22/><circle cx=%2250%22 cy=%2250%22 r=%2226%22 fill=%22%23E7B75E%22/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .studio-wrap{max-width:1220px;margin:0 auto;padding:26px 24px 90px;}
+  .studio-head{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:22px;}
+  .studio-head h1{font-size:clamp(28px,4vw,42px);}
+  .back-link{font-family:var(--font-mono);font-size:12px;color:rgba(243,236,214,.6);}
+  .back-link:hover{color:var(--gold);}
+
+  /* format switch pills */
+  .format-switch{display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap;}
+  .fmt-btn{
+    font-family:var(--font-mono);font-size:12.5px;letter-spacing:.03em;
+    background:var(--panel);border:1.5px solid var(--line);color:rgba(243,236,214,.7);
+    padding:11px 16px;border-radius:10px;cursor:pointer;
+  }
+  .fmt-btn.active{background:var(--gold);color:var(--ink);border-color:var(--gold);font-weight:700;}
+
+  /* step tabs */
+  .step-tabs{display:flex;gap:4px;background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:5px;margin-bottom:20px;overflow-x:auto;}
+  .step-tab{
+    flex:1;min-width:110px;text-align:center;font-family:var(--font-mono);font-size:11.5px;letter-spacing:.03em;
+    padding:11px 10px;border-radius:8px;cursor:pointer;color:rgba(243,236,214,.55);white-space:nowrap;
+  }
+  .step-tab .n{color:var(--signal);margin-right:5px;}
+  .step-tab.active{background:var(--deep2);color:var(--cream);}
+  .step-tab.done{color:var(--gold);}
+
+  .layout{display:grid;grid-template-columns:1fr;gap:26px;}
+  @media(min-width:960px){.layout{grid-template-columns:1fr 1fr;align-items:start;gap:34px;}}
+
+  .panel-card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1.5px solid var(--line);border-radius:18px;padding:24px;}
+  .step-pane{display:none;}
+  .step-pane.active{display:block;}
+  .panel-card h3{font-family:var(--font-display);font-size:20px;text-transform:none;margin-bottom:4px;}
+  .panel-card .sub{font-family:var(--font-mono);font-size:11px;color:rgba(243,236,214,.5);margin:0 0 18px;}
+
+  .dropzone{
+    border:1.5px dashed rgba(231,183,94,.45);border-radius:14px;padding:30px 16px;text-align:center;
+    cursor:pointer;transition:.15s;background:rgba(0,0,0,.14);
+  }
+  .dropzone:hover,.dropzone.drag{border-color:var(--gold);background:rgba(231,183,94,.07);}
+  .dropzone .ic{font-size:28px;margin-bottom:8px;}
+  .dropzone p{margin:2px 0;font-size:13.5px;color:rgba(243,236,214,.78);}
+  .dropzone small{font-family:var(--font-mono);color:rgba(243,236,214,.4);font-size:11px;}
+  input[type=file]{display:none;}
+
+  .photo-controls{margin-top:16px;display:none;}
+  .photo-controls.show{display:block;}
+  .photo-controls label{font-family:var(--font-mono);font-size:11px;letter-spacing:.05em;color:rgba(243,236,214,.6);display:block;margin-bottom:6px;}
+  .photo-controls .hint{font-family:var(--font-mono);font-size:10.5px;color:rgba(243,236,214,.4);margin-top:8px;}
+  input[type=range]{width:100%;accent-color:var(--gold);}
+
+  .theme-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:6px;}
+  @media(min-width:500px) and (max-width:959px){.theme-grid{grid-template-columns:repeat(3,1fr);}}
+  .theme-opt{
+    border:1.5px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;transition:.12s;
+    display:flex;align-items:center;gap:10px;
+  }
+  .theme-opt:hover{border-color:var(--gold);}
+  .theme-opt.active{border-color:var(--gold);background:rgba(231,183,94,.08);}
+  .theme-opt .sw{width:30px;height:30px;border-radius:8px;flex-shrink:0;}
+  .theme-opt span{font-family:var(--font-mono);font-size:11.5px;}
+
+  .field{margin-bottom:16px;}
+  .field label{display:block;font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;color:rgba(243,236,214,.6);margin-bottom:6px;}
+  .field input[type=text],.field select{
+    width:100%;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:9px;
+    padding:12px 12px;color:var(--cream);font-family:var(--font-body);font-size:14.5px;
+  }
+  .field input[type=text]:focus,.field select:focus{outline:none;border-color:var(--gold);}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .title-row{display:flex;gap:8px;align-items:center;}
+  .title-row .pill-title{
+    flex:1;font-family:var(--font-mono);font-size:12.5px;background:rgba(231,183,94,.08);
+    border:1px solid var(--line);border-radius:9px;padding:11px 12px;color:var(--gold);
+  }
+  .icon-btn{background:transparent;border:1px solid var(--line);color:var(--cream);border-radius:9px;width:40px;height:40px;cursor:pointer;font-size:15px;flex-shrink:0;}
+  .icon-btn:hover{border-color:var(--gold);color:var(--gold);}
+
+  .member-block{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px;background:rgba(0,0,0,.16);}
+  .member-block h4{margin:0 0 10px;font-family:var(--font-mono);font-size:11.5px;color:var(--signal);letter-spacing:.05em;}
+
+  .step-nav{display:flex;justify-content:space-between;margin-top:22px;gap:10px;}
+
+  .preview-stage{position:sticky;top:90px;}
+  .canvas-wrap{
+    background:#000;border-radius:18px;overflow:hidden;border:1.5px solid var(--line);
+    aspect-ratio:var(--ar,1/1);width:100%;position:relative;touch-action:none;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);
+  }
+  .canvas-wrap canvas{width:100%;height:100%;display:block;cursor:grab;}
+  .canvas-wrap canvas:active{cursor:grabbing;}
+  .canvas-wrap .empty-state{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:rgba(243,236,214,.35);font-family:var(--font-mono);font-size:12px;text-align:center;padding:20px;}
+
+  .actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;}
+  .chips-preview{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px;}
+  .chips-preview span{font-family:var(--font-mono);font-size:10.5px;border:1px solid var(--line);border-radius:20px;padding:4px 9px;color:rgba(243,236,214,.6);}
+
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--ink);border:1px solid var(--gold);color:var(--cream);padding:12px 18px;border-radius:10px;font-family:var(--font-mono);font-size:12.5px;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:90vw;text-align:center;}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<nav class="nav">
+  <div class="logo"><span class="dot"></span><div>SIGNAL<small>HH GOA · 2026</small></div></div>
+  <div class="nav-links">
+    <a href="index.html">← Home</a>
+  </div>
+  <span class="pill-tag">STUDIO</span>
+</nav>
+<div class="live-bar">
+  <div class="lb-item"><span class="lb-dot"></span><span id="lbCountdown">counting down…</span></div>
+  <div class="lb-item">🌊 <span id="lbWeather">checking Goa right now…</span></div>
+</div>
+
+<div class="studio-wrap">
+  <div class="studio-head">
+    <div>
+      <div class="eyebrow">Build your signal</div>
+      <h1 style="margin-top:10px;">The Studio.</h1>
+    </div>
+    <a href="index.html" class="back-link">← back to overview</a>
+  </div>
+
+  <div class="format-switch" id="formatSwitch">
+    <button class="fmt-btn active" data-mode="pfp">◎ PFP FRAME</button>
+    <button class="fmt-btn" data-mode="card">▤ BUILDER ID CARD</button>
+    <button class="fmt-btn" data-mode="squad">✦ SQUAD SIGNAL</button>
+  </div>
+
+  <div class="step-tabs" id="stepTabs">
+    <div class="step-tab active" data-step="upload"><span class="n">01</span>Upload</div>
+    <div class="step-tab" data-step="personalize"><span class="n">02</span>Personalize</div>
+    <div class="step-tab" data-step="details"><span class="n">03</span>Details</div>
+    <div class="step-tab" data-step="export"><span class="n">04</span>Export</div>
+  </div>
+
+  <div class="layout">
+    <div class="controls-col">
+
+      <!-- STEP 1: UPLOAD -->
+      <div class="panel-card step-pane active" data-pane="upload">
+        <h3>Your photo</h3>
+        <p class="sub">JPG, PNG, WEBP or iPhone HEIC — any crop, any orientation.</p>
+        <div class="dropzone" id="dropzone">
+          <div class="ic">📸</div>
+          <p id="dzText">Tap to upload, or drag a photo here</p>
+          <small id="dzSub">1 photo</small>
+        </div>
+        <input type="file" id="fileInput" accept="image/*,.heic,.heif">
+        <div id="memberUploads"></div>
+
+        <div class="photo-controls" id="photoControls">
+          <label>Zoom</label>
+          <input type="range" id="zoomRange" min="100" max="260" value="100">
+          <div class="hint">Drag the photo inside the frame (on the preview, right) to reposition ✋</div>
+        </div>
+
+        <div id="squadPanel" style="display:none;margin-top:18px;">
+          <div class="field">
+            <label>Team name</label>
+            <input type="text" id="teamName" placeholder="The Night Deployers" maxlength="26">
+          </div>
+          <div id="squadMembers"></div>
+          <button class="btn btn-ghost btn-block" id="addMemberBtn" type="button">+ Add teammate</button>
+        </div>
+
+        <div class="step-nav"><span></span><button class="btn btn-solid" data-next="personalize">Next: Personalize →</button></div>
+      </div>
+
+      <!-- STEP 2: PERSONALIZE -->
+      <div class="panel-card step-pane" data-pane="personalize">
+        <h3>Pick a colourway</h3>
+        <p class="sub">Everything — the frame, the ID card, the export — follows this live.</p>
+        <div class="theme-grid" id="themeGrid"></div>
+        <div class="step-nav">
+          <button class="btn btn-ghost" data-prev="upload">← Back</button>
+          <button class="btn btn-solid" data-next="details">Next: Details →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: DETAILS -->
+      <div class="panel-card step-pane" data-pane="details">
+        <h3 id="detailsTitle">Builder details</h3>
+        <p class="sub" id="detailsSub">Shows up on your ID card.</p>
+
+        <div id="cardFields">
+          <div class="field">
+            <label>Name</label>
+            <input type="text" id="fName" placeholder="Ananya Sharma" maxlength="28">
+          </div>
+          <div class="field">
+            <label>Stack / role (comma separated)</label>
+            <input type="text" id="fStack" placeholder="Python, React, Solidity, Figma" maxlength="80">
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label>Status</label>
+              <select id="fMood">
+                <option value="🟢 SHIPPING">🟢 Shipping</option>
+                <option value="🟡 DEBUGGING REALITY">🟡 Debugging reality</option>
+                <option value="🟣 VIBE CODING">🟣 Vibe coding</option>
+                <option value="🔴 OUT OF COFFEE">🔴 Out of coffee</option>
+                <option value="⚡ BUILDING THE THING">⚡ Building the thing</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Builder title</label>
+              <div class="title-row">
+                <div class="pill-title" id="titlePreview">—</div>
+                <button class="icon-btn" id="rerollBtn" type="button" title="Reroll title">🎲</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="noFieldsNote" style="display:none;font-family:var(--font-mono);font-size:12.5px;color:rgba(243,236,214,.5);">
+          The PFP frame doesn't need any details — it's just your photo, framed. Skip ahead to export.
+        </div>
+
+        <div class="step-nav">
+          <button class="btn btn-ghost" data-prev="personalize">← Back</button>
+          <button class="btn btn-solid" data-next="export">Next: Export →</button>
+        </div>
+      </div>
+
+      <!-- STEP 4: EXPORT -->
+      <div class="panel-card step-pane" data-pane="export">
+        <h3>Export &amp; share</h3>
+        <p class="sub">Real PNG file — not a screenshot.</p>
+        <div class="actions">
+          <button class="btn btn-solid btn-block" id="downloadBtn" disabled>⬇ Download PNG</button>
+          <button class="btn btn-ghost btn-block" id="shareBtn" disabled>𝕏 Share to X</button>
+        </div>
+        <div class="chips-preview" id="capPreview"></div>
+        <div class="step-nav"><button class="btn btn-ghost" data-prev="details">← Back</button><span></span></div>
+      </div>
+
+    </div>
+
+    <!-- PREVIEW -->
+    <div class="preview-stage">
+      <div class="canvas-wrap" id="canvasWrap" style="--ar:1/1;">
+        <canvas id="stage" width="1080" height="1080"></canvas>
+        <div class="empty-state" id="emptyState">upload a photo to<br>generate your signal ↑</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
+<script src="assets/engine.js"></script>
+<script>
+/* ================= STATE ================= */
+const state = {
+  mode: 'pfp',
+  theme: THEMES[0],
+  photo: null,
+  fields: { name:'', stack:'', mood:'🟢 SHIPPING', title:'', idNum:'' },
+  squad: { teamName:'', members: [ {img:null,name:''}, {img:null,name:''} ] }
+};
+
+const params = new URLSearchParams(location.search);
+if(['pfp','card','squad'].includes(params.get('mode'))) state.mode = params.get('mode');
+
+const canvas = document.getElementById('stage');
+const ctx = canvas.getContext('2d');
+const canvasWrap = document.getElementById('canvasWrap');
+const emptyState = document.getElementById('emptyState');
+const toastEl = document.getElementById('toast');
+
+function toast(msg, ms=2600){
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastEl._t);
+  toastEl._t = setTimeout(()=>toastEl.classList.remove('show'), ms);
+}
+const fontsReady = document.fonts.ready.catch(()=>{});
+
+/* ================= FORMAT SWITCH ================= */
+document.querySelectorAll('.fmt-btn').forEach(b=>b.addEventListener('click', ()=>{
+  document.querySelectorAll('.fmt-btn').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  state.mode = b.dataset.mode;
+  applyModeUI();
+  render();
+}));
+
+function applyModeUI(){
+  const dzText = document.getElementById('dzText');
+  const dzSub = document.getElementById('dzSub');
+  const photoControls = document.getElementById('photoControls');
+  const squadPanel = document.getElementById('squadPanel');
+  const dropzoneWrap = document.getElementById('dropzone');
+  const cardFields = document.getElementById('cardFields');
+  const noFieldsNote = document.getElementById('noFieldsNote');
+  const detailsTitle = document.getElementById('detailsTitle');
+  const detailsSub = document.getElementById('detailsSub');
+
+  document.querySelectorAll('.fmt-btn').forEach(b=>b.classList.toggle('active', b.dataset.mode===state.mode));
+
+  if(state.mode==='squad'){
+    canvasWrap.style.setProperty('--ar','1080/1350');
+    canvas.width=1080; canvas.height=1350;
+    dropzoneWrap.style.display='none';
+    squadPanel.style.display='block';
+    photoControls.classList.remove('show');
+    cardFields.style.display='none';
+    noFieldsNote.style.display='block';
+    detailsTitle.textContent='Squad details';
+    detailsSub.textContent='Team name is set in step 1 — add each teammate\'s name there too.';
+    renderSquadInputs();
+  } else {
+    dropzoneWrap.style.display='block';
+    squadPanel.style.display='none';
+    cardFields.style.display = state.mode==='card' ? 'block':'none';
+    noFieldsNote.style.display = state.mode==='card' ? 'none':'block';
+    detailsTitle.textContent = state.mode==='card' ? 'Builder details':'Details';
+    detailsSub.textContent = state.mode==='card' ? 'Shows up on your ID card.':'The PFP frame just needs a photo.';
+    photoControls.classList.toggle('show', !!state.photo);
+    if(state.mode==='pfp'){
+      canvasWrap.style.setProperty('--ar','1/1');
+      canvas.width=1080; canvas.height=1080;
+      dzText.textContent = state.photo ? '✓ Photo loaded — tap to change' : 'Tap to upload, or drag a photo here';
+      dzSub.textContent = '1 photo · square frame';
+    } else {
+      canvasWrap.style.setProperty('--ar','1080/1350');
+      canvas.width=1080; canvas.height=1350;
+      dzText.textContent = state.photo ? '✓ Photo loaded — tap to change' : 'Tap to upload, or drag a photo here';
+      dzSub.textContent = '1 photo · builder ID badge';
+    }
+  }
+  emptyState.style.display = hasContent() ? 'none':'flex';
+}
+
+function hasContent(){
+  if(state.mode==='squad') return state.squad.members.some(m=>m.img);
+  return !!(state.photo && state.photo.img);
+}
+
+/* ================= STEP TABS ================= */
+const steps = ['upload','personalize','details','export'];
+function goStep(name){
+  document.querySelectorAll('.step-tab').forEach(t=>{
+    t.classList.toggle('active', t.dataset.step===name);
+    if(steps.indexOf(t.dataset.step) < steps.indexOf(name)) t.classList.add('done');
+  });
+  document.querySelectorAll('.step-pane').forEach(p=>p.classList.toggle('active', p.dataset.pane===name));
+  window.scrollTo({top: document.querySelector('.studio-wrap').offsetTop-10, behavior:'smooth'});
+}
+document.querySelectorAll('.step-tab').forEach(t=>t.addEventListener('click', ()=>goStep(t.dataset.step)));
+document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click', ()=>goStep(b.dataset.next)));
+document.querySelectorAll('[data-prev]').forEach(b=>b.addEventListener('click', ()=>goStep(b.dataset.prev)));
+
+/* ================= THEME GRID ================= */
+const themeGrid = document.getElementById('themeGrid');
+THEMES.forEach((t,i)=>{
+  const el = document.createElement('div');
+  el.className = 'theme-opt' + (i===0?' active':'');
+  el.innerHTML = `<div class="sw" style="background:linear-gradient(135deg, ${t.gold}, ${t.bgDeep2});"></div><span>${t.name}</span>`;
+  el.addEventListener('click', ()=>{
+    document.querySelectorAll('.theme-opt').forEach(o=>o.classList.remove('active'));
+    el.classList.add('active');
+    state.theme = t;
+    render();
+    leafBurst(el);
+  });
+  themeGrid.appendChild(el);
+});
+
+/* ================= HEIC / UPLOAD ================= */
+async function fileToImage(file){
+  let blob = file;
+  const isHeic = /heic|heif/i.test(file.type) || /\.(heic|heif)$/i.test(file.name);
+  if(isHeic){
+    toast('Converting HEIC photo…');
+    try{ blob = await heic2any({ blob:file, toType:'image/jpeg', quality:.92 }); }
+    catch(e){ toast('Could not read that HEIC file — try a JPG/PNG.'); throw e; }
+  }
+  const url = URL.createObjectURL(blob);
+  const img = await new Promise((res,rej)=>{
+    const im = new Image();
+    im.onload = ()=>res(im); im.onerror = rej; im.src = url;
+  });
+  return img;
+}
+
+const dropzone = document.getElementById('dropzone');
+const fileInput = document.getElementById('fileInput');
+dropzone.addEventListener('click', ()=>fileInput.click());
+dropzone.addEventListener('dragover', e=>{e.preventDefault(); dropzone.classList.add('drag');});
+dropzone.addEventListener('dragleave', ()=>dropzone.classList.remove('drag'));
+dropzone.addEventListener('drop', e=>{
+  e.preventDefault(); dropzone.classList.remove('drag');
+  if(e.dataTransfer.files[0]) handleMainFile(e.dataTransfer.files[0]);
+});
+fileInput.addEventListener('change', e=>{ if(e.target.files[0]) handleMainFile(e.target.files[0]); });
+
+async function handleMainFile(file){
+  try{
+    const img = await fileToImage(file);
+    state.photo = { img, scale:1, panX:0, panY:0 };
+    document.getElementById('zoomRange').value = 100;
+    document.getElementById('photoControls').classList.add('show');
+    document.getElementById('dzText').textContent = '✓ Photo loaded — tap to change';
+    render();
+    updateButtons();
+  }catch(e){ console.error(e); }
+}
+
+document.getElementById('zoomRange').addEventListener('input', e=>{
+  if(!state.photo) return;
+  state.photo.scale = e.target.value/100;
+  render();
+});
+
+let dragging=false, lastX=0, lastY=0;
+canvas.addEventListener('pointerdown', e=>{
+  if(state.mode==='squad' || !state.photo) return;
+  dragging=true; lastX=e.clientX; lastY=e.clientY;
+  canvas.setPointerCapture(e.pointerId);
+});
+canvas.addEventListener('pointermove', e=>{
+  if(!dragging || !state.photo) return;
+  const rect = canvas.getBoundingClientRect();
+  const ratio = canvas.width/rect.width;
+  const dx = (e.clientX-lastX)*ratio, dy = (e.clientY-lastY)*ratio;
+  lastX=e.clientX; lastY=e.clientY;
+  state.photo.panX += dx; state.photo.panY += dy;
+  render();
+});
+['pointerup','pointercancel','pointerleave'].forEach(ev=>canvas.addEventListener(ev, ()=>dragging=false));
+
+/* ================= FIELDS ================= */
+const fName = document.getElementById('fName');
+const fStack = document.getElementById('fStack');
+const fMood = document.getElementById('fMood');
+const titlePreview = document.getElementById('titlePreview');
+
+function syncFields(){
+  state.fields.name = fName.value.trim();
+  state.fields.stack = fStack.value.trim();
+  state.fields.mood = fMood.value;
+  if(!state.fields.title) state.fields.title = genTitle(state.fields.name);
+  state.fields.idNum = genIdNum(state.fields.name);
+  titlePreview.textContent = state.fields.title;
+  render();
+  updateButtons();
+}
+[fName,fStack].forEach(el=>el.addEventListener('input', syncFields));
+fMood.addEventListener('change', syncFields);
+document.getElementById('rerollBtn').addEventListener('click', ()=>{
+  state.fields.title = genTitle(state.fields.name, Math.random());
+  titlePreview.textContent = state.fields.title;
+  render();
+});
+
+/* ================= SQUAD ================= */
+const squadMembersEl = document.getElementById('squadMembers');
+const teamNameEl = document.getElementById('teamName');
+teamNameEl.addEventListener('input', ()=>{ state.squad.teamName = teamNameEl.value.trim(); render(); updateButtons(); });
+
+document.getElementById('addMemberBtn').addEventListener('click', ()=>{
+  if(state.squad.members.length>=4) return;
+  state.squad.members.push({img:null,name:''});
+  renderSquadInputs();
+});
+
+function renderSquadInputs(){
+  squadMembersEl.innerHTML = '';
+  state.squad.members.forEach((m, idx)=>{
+    const block = document.createElement('div');
+    block.className='member-block';
+    block.innerHTML = `
+      <h4>TEAMMATE ${idx+1}${state.squad.members.length>2 ? ` <span style="float:right;cursor:pointer;color:var(--coral)" data-remove="${idx}">remove</span>`:''}</h4>
+      <div class="dropzone" data-upload="${idx}" style="padding:16px;margin-bottom:10px;">
+        <div class="ic" style="font-size:20px;">${m.img?'✓':'📸'}</div>
+        <p style="font-size:12.5px;">${m.img?'Photo added — tap to change':'Upload photo'}</p>
+      </div>
+      <input type="text" data-name="${idx}" placeholder="Name" value="${m.name}" style="width:100%;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:9px;padding:10px 11px;color:var(--cream);font-family:var(--font-body);font-size:13.5px;">
+    `;
+    squadMembersEl.appendChild(block);
+  });
+  squadMembersEl.querySelectorAll('[data-upload]').forEach(dz=>{
+    dz.addEventListener('click', ()=>{
+      const idx = +dz.dataset.upload;
+      const inp = document.createElement('input');
+      inp.type='file'; inp.accept='image/*,.heic,.heif';
+      inp.onchange = async ()=>{
+        if(!inp.files[0]) return;
+        try{
+          const img = await fileToImage(inp.files[0]);
+          state.squad.members[idx].img = img;
+          renderSquadInputs(); render(); updateButtons();
+        }catch(e){console.error(e);}
+      };
+      inp.click();
+    });
+  });
+  squadMembersEl.querySelectorAll('[data-name]').forEach(inp=>{
+    inp.addEventListener('input', ()=>{ state.squad.members[+inp.dataset.name].name = inp.value.trim(); render(); });
+  });
+  squadMembersEl.querySelectorAll('[data-remove]').forEach(btn=>{
+    btn.addEventListener('click', (e)=>{
+      e.stopPropagation();
+      state.squad.members.splice(+btn.dataset.remove,1);
+      renderSquadInputs(); render(); updateButtons();
+    });
+  });
+}
+
+/* ================= RENDER DISPATCH ================= */
+function render(){
+  const w = canvas.width, h = canvas.height;
+  ctx.clearRect(0,0,w,h);
+  if(state.mode==='pfp') renderPFP(ctx,w,h,state.theme,state.photo);
+  else if(state.mode==='card') renderCard(ctx,w,h,state.theme,state.photo,state.fields);
+  else renderSquad(ctx,w,h,state.theme,state.squad.members,state.squad.teamName);
+  emptyState.style.display = hasContent() ? 'none':'flex';
+}
+
+/* ================= EXPORT / SHARE ================= */
+function updateButtons(){
+  const ok = hasContent();
+  document.getElementById('downloadBtn').disabled = !ok;
+  document.getElementById('shareBtn').disabled = !ok;
+  document.getElementById('capPreview').innerHTML = ok ? buildCaption().split(' ').filter(w=>w.startsWith('#')).map(t=>`<span>${t}</span>`).join('') : '';
+}
+function buildCaption(){
+  let base;
+  if(state.mode==='squad') base = `Squad signal locked 🛰️ ${state.squad.teamName||'our crew'} is building at Hacker House Goa 2026.`;
+  else if(state.mode==='card') base = `Just minted my Hacker House Goa 2026 builder ID — ${state.fields.title || 'certified builder'}. See you on the sand 🌴`;
+  else base = `My Hacker House Goa 2026 signal is live. Less noise, more signal 🛰️`;
+  return `${base} #FrameInGoa #HHGoa2026`;
+}
+function canvasBlob(){ return new Promise(res=>canvas.toBlob(res,'image/png',1)); }
+
+document.getElementById('downloadBtn').addEventListener('click', async ()=>{
+  const blob = await canvasBlob();
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = `hhgoa-2026-${state.mode}.png`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url), 4000);
+  toast('Downloaded ✓ — ready to post');
+  leafBurst(document.getElementById('downloadBtn'));
+});
+
+document.getElementById('shareBtn').addEventListener('click', async ()=>{
+  const blob = await canvasBlob();
+  const text = buildCaption();
+  const file = new File([blob], `hhgoa-2026-${state.mode}.png`, {type:'image/png'});
+  if(navigator.canShare && navigator.canShare({files:[file]})){
+    try{ await navigator.share({files:[file], text, title:'HH Goa 2026'}); return; }
+    catch(e){ if(e.name==='AbortError') return; }
+  }
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href=url; a.download=`hhgoa-2026-${state.mode}.png`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url), 4000);
+  window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(text), '_blank');
+  toast('Image downloaded — attach it in the tweet box that just opened 📎');
+});
+
+/* ================= LIVE BAR: countdown + weather ================= */
+function updateCountdown(){
+  const target = new Date('2026-10-28T00:00:00+05:30').getTime();
+  const diff = target - Date.now();
+  const el = document.getElementById('lbCountdown');
+  if(!el) return;
+  if(diff <= 0){ el.innerHTML = `<b>we're in Goa</b> right now`; return; }
+  const days = Math.floor(diff/86400000);
+  const hrs = Math.floor((diff%86400000)/3600000);
+  el.innerHTML = `<b>T-${days}d ${hrs}h</b> to genesis day`;
+}
+updateCountdown();
+setInterval(updateCountdown, 60000);
+
+const WMO = {0:'☀️ clear',1:'🌤️ mostly clear',2:'⛅ partly cloudy',3:'☁️ overcast',45:'🌫️ foggy',48:'🌫️ foggy',
+  51:'🌦️ drizzle',61:'🌧️ light rain',63:'🌧️ rain',65:'🌧️ heavy rain',80:'🌧️ showers',95:'⛈️ storms'};
+fetch('https://api.open-meteo.com/v1/forecast?latitude=15.2993&longitude=74.1240&current=temperature_2m,weather_code&timezone=Asia%2FKolkata')
+  .then(r=>r.json())
+  .then(d=>{
+    const t = Math.round(d.current.temperature_2m);
+    const label = WMO[d.current.weather_code] || '🌴 humid';
+    const el = document.getElementById('lbWeather');
+    if(el) el.innerHTML = `<b>${t}°C</b> right now in Goa · ${label}`;
+  })
+  .catch(()=>{ const el=document.getElementById('lbWeather'); if(el) el.textContent='Goa: sun, sea, and spotty wifi (as always)'; });
+
+/* ================= LEAF CONFETTI ================= */
+function leafBurst(originEl){
+  const leaves = ['🌴','✳','☀️','🌊'];
+  const rect = originEl.getBoundingClientRect();
+  for(let i=0;i<10;i++){
+    const l = document.createElement('div');
+    l.className='leaf-piece';
+    l.textContent = leaves[Math.floor(Math.random()*leaves.length)];
+    l.style.left = (rect.left + rect.width/2 + (Math.random()*160-80)) + 'px';
+    l.style.animationDuration = (1.6 + Math.random()*1.1) + 's';
+    document.body.appendChild(l);
+    setTimeout(()=>l.remove(), 3000);
+  }
+}
+
+/* ================= INIT ================= */
+fontsReady.then(()=>{
+  applyModeUI();
+  syncFields();
+  render();
+});
+window.addEventListener('resize', render);
+</script>
+</body>
+</html>

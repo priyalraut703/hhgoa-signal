@@ -1,0 +1,203 @@
+/* ============================================================
+   SIGNAL // HH GOA 2026 — shared design system
+   ============================================================ */
+:root{
+  --deep:#0A2A1F;
+  --deep2:#0E3626;
+  --panel:#123A2A;
+  --panel2:#164531;
+  --line:#2A5C44;
+  --gold:#E7B75E;
+  --gold-hi:#F6D693;
+  --gold-dk:#9C7231;
+  --cream:#F3ECD6;
+  --coral:#FF6B4A;
+  --signal:#7CF29C;
+  --ink:#081711;
+  /* dusk-over-the-arabian-sea accents — pulled from the actual hhgoa.com sunrise hero art */
+  --dusk-1:#FF8A5B;
+  --dusk-2:#FF5E7E;
+  --dusk-3:#7A3B8C;
+
+  --font-display:'Anton',sans-serif;
+  --font-body:'Inter',sans-serif;
+  --font-mono:'Space Mono',monospace;
+
+  --radius:14px;
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--deep);
+  color:var(--cream);
+  font-family:var(--font-body);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none;}
+img{max-width:100%;display:block;}
+button{font-family:inherit;}
+
+/* grain texture overlay — kills the "smooth AI gradient" look */
+.grain{
+  position:fixed;inset:0;pointer-events:none;z-index:2;
+  opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.wrap{max-width:1220px;margin:0 auto;padding:0 24px;}
+
+/* ---------- nav ---------- */
+.nav{
+  position:sticky;top:0;z-index:30;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 24px;
+  background:rgba(10,42,31,.82);backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(231,183,94,.16);
+}
+.nav .logo{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-size:19px;letter-spacing:.02em;}
+.nav .logo .dot{width:9px;height:9px;border-radius:50%;background:var(--signal);box-shadow:0 0 10px var(--signal);}
+.nav .logo small{display:block;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.16em;color:var(--gold);margin-top:1px;}
+.nav-links{display:flex;align-items:center;gap:26px;}
+.nav-links a{font-family:var(--font-mono);font-size:12px;letter-spacing:.05em;color:rgba(243,236,214,.7);}
+.nav-links a:hover{color:var(--gold);}
+.nav-cta{
+  font-family:var(--font-mono);font-size:12px;font-weight:700;letter-spacing:.04em;
+  background:var(--gold);color:var(--ink);padding:10px 18px;border-radius:9px;
+  box-shadow:3px 3px 0 var(--coral);border:1.5px solid var(--ink);
+}
+.nav-cta:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--coral);}
+@media(max-width:760px){.nav-links{display:none;}}
+@media(max-width:420px){
+  .nav{padding:13px 16px;gap:10px;}
+  .nav .logo{font-size:16px;}
+  .nav-cta{padding:9px 13px;font-size:11px;}
+}
+
+/* ---------- marquee ---------- */
+.marquee-strip{
+  background:var(--coral);color:var(--ink);
+  transform:rotate(-.9deg);
+  margin:26px -6px 0;
+  overflow:hidden;white-space:nowrap;
+  border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);
+}
+.marquee-track{display:inline-block;padding:9px 0;animation:scroll 26s linear infinite;font-family:var(--font-mono);font-weight:700;font-size:13px;letter-spacing:.06em;}
+.marquee-track span{margin:0 22px;}
+@keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+@media(prefers-reduced-motion:reduce){.marquee-track{animation:none;}}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font-family:var(--font-mono);font-weight:700;font-size:13.5px;letter-spacing:.03em;
+  padding:15px 24px;border-radius:10px;cursor:pointer;border:1.5px solid var(--ink);
+  transition:transform .12s, box-shadow .12s;
+}
+.btn-solid{background:var(--gold);color:var(--ink);box-shadow:4px 4px 0 var(--coral);}
+.btn-solid:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--coral);}
+.btn-ghost{background:transparent;color:var(--cream);border-color:rgba(243,236,214,.35);}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold);}
+.btn-block{width:100%;}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none!important;box-shadow:4px 4px 0 var(--coral)!important;}
+
+/* ---------- stamp ---------- */
+.stamp{
+  position:absolute;width:118px;height:118px;border-radius:50%;
+  border:3px solid var(--coral);color:var(--coral);
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:.08em;
+  transform:rotate(-16deg);opacity:.9;mix-blend-mode:normal;
+  background:radial-gradient(circle,rgba(255,107,74,.06),transparent 70%);
+}
+.stamp::before{
+  content:'';position:absolute;inset:8px;border:1px dashed var(--coral);border-radius:50%;
+}
+
+/* ---------- tape ---------- */
+.tape{
+  position:absolute;height:34px;width:100px;
+  background:rgba(243,236,214,.14);
+  border:1px solid rgba(243,236,214,.25);
+  box-shadow:0 4px 10px rgba(0,0,0,.25);
+}
+
+/* ---------- headings ---------- */
+h1,h2,h3{font-family:var(--font-display);font-weight:400;line-height:1.14;letter-spacing:.005em;margin:0;text-transform:uppercase;text-wrap:balance;}
+.eyebrow{
+  font-family:var(--font-mono);font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--signal);display:inline-flex;align-items:center;gap:8px;
+}
+.eyebrow::before{content:'';width:20px;height:1px;background:var(--signal);}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid rgba(231,183,94,.15);padding:44px 24px 60px;text-align:center;}
+footer .hash{color:var(--coral);font-family:var(--font-mono);font-weight:700;}
+footer p{font-family:var(--font-mono);font-size:11.5px;color:rgba(243,236,214,.45);margin:6px 0;}
+
+/* ---------- misc utility ---------- */
+.pill-tag{
+  font-family:var(--font-mono);font-size:11px;letter-spacing:.05em;
+  border:1px solid rgba(231,183,94,.4);border-radius:20px;padding:6px 12px;color:var(--gold);
+  display:inline-block;
+}
+.swatch{
+  width:40px;height:40px;border-radius:10px;border:2px solid rgba(0,0,0,.3);cursor:pointer;
+  position:relative;flex-shrink:0;transition:transform .12s;
+}
+.swatch:hover{transform:translateY(-3px);}
+.swatch.active{outline:2.5px solid var(--cream);outline-offset:3px;}
+
+/* ---------- dusk / sunset wash — the actual hhgoa.com hero uses this gradient ---------- */
+.dusk-glow{
+  position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 700px 420px at 50% 0%, rgba(255,138,91,.16), transparent 62%),
+    radial-gradient(ellipse 500px 340px at 85% 8%, rgba(255,94,126,.10), transparent 60%);
+}
+
+/* ---------- halftone dot texture — screen-printed festival-poster feel, not a flat gradient ---------- */
+.halftone{
+  position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background-image:radial-gradient(rgba(231,183,94,.35) 1px, transparent 1.4px);
+  background-size:14px 14px;
+  -webkit-mask-image:radial-gradient(ellipse 60% 50% at 50% 30%, black, transparent 75%);
+  mask-image:radial-gradient(ellipse 60% 50% at 50% 30%, black, transparent 75%);
+}
+
+/* ---------- hand-drawn palm doodle (SVG, organic bezier — not clip-art) ---------- */
+.palm{position:absolute;opacity:.5;pointer-events:none;z-index:0;}
+.palm svg{width:100%;height:100%;}
+
+/* ---------- torn / hand-cut paper edge for section dividers ---------- */
+.torn-top{
+  position:relative;
+}
+.torn-top::before{
+  content:'';position:absolute;top:-1px;left:0;right:0;height:14px;
+  background:inherit;
+  clip-path:polygon(0% 100%,3% 30%,7% 90%,11% 20%,15% 85%,19% 15%,23% 95%,27% 25%,31% 80%,35% 10%,39% 90%,43% 30%,47% 95%,51% 20%,55% 85%,59% 15%,63% 90%,67% 25%,71% 80%,75% 10%,79% 95%,83% 30%,87% 85%,91% 15%,95% 90%,100% 20%,100% 100%);
+}
+
+/* ---------- live status bar (weather + countdown) ---------- */
+.live-bar{
+  display:flex;gap:18px;align-items:center;flex-wrap:wrap;
+  font-family:var(--font-mono);font-size:11.5px;color:rgba(243,236,214,.75);
+  padding:9px 24px;background:rgba(0,0,0,.18);border-bottom:1px solid rgba(231,183,94,.12);
+}
+.live-bar .lb-item{display:flex;align-items:center;gap:7px;white-space:nowrap;}
+.live-bar .lb-dot{width:6px;height:6px;border-radius:50%;background:var(--signal);box-shadow:0 0 8px var(--signal);flex-shrink:0;}
+.live-bar b{color:var(--gold);font-weight:700;}
+
+/* ---------- confetti leaf burst ---------- */
+.leaf-piece{
+  position:fixed;top:-30px;font-size:20px;pointer-events:none;z-index:100;
+  animation:leafFall linear forwards;
+}
+@keyframes leafFall{
+  0%{transform:translateY(0) rotate(0deg);opacity:1;}
+  100%{transform:translateY(105vh) rotate(340deg);opacity:.15;}
+}
+@media(prefers-reduced-motion:reduce){.leaf-piece{display:none;}}
